@@ -65,6 +65,7 @@ export type SectionKind = Section['kind'];
 
 export interface Resume {
   version: 1;
+  theme?: string; // a RenderCV theme id from themes.json; engineeringresumes when missing
   header: Header;
   sections: Section[];
 }
@@ -107,6 +108,7 @@ export function newSection(kind: SectionKind, title?: string): Section {
 export function emptyResume(): Resume {
   return {
     version: 1,
+    theme: 'engineeringresumes',
     header: { name: '', headline: '', location: '', email: '', phone: '', website: '', linkedin: '', github: '' },
     sections: [
       newSection('text', 'Profile Summary'),

@@ -4,7 +4,7 @@
 
 import YAML from 'yaml';
 import type { Cv, CvEntry } from './render';
-import { entryKind, normaliseUrl, sectionTitle } from './render';
+import { DEFAULT_THEME, entryKind, getTheme, normaliseUrl, sectionTitle, THEMES } from './render';
 import {
   lines,
   missingFields,
@@ -22,13 +22,8 @@ const SCHEMA_COMMENT =
   '# Made with the resume-builder web builder: https://endless728.github.io/resume-builder/builder/\n' +
   '# Full field reference: https://docs.rendercv.com/\n';
 
-const REST = {
-  design: {
-    theme: 'engineeringresumes',
-    templates: { top_note: '*LAST_UPDATED MONTH_ABBREVIATION DAY, YEAR*' },
-    typography: { line_spacing: '0.4em' },
-  },
-  locale: { language: 'english', last_updated: 'Last updated on' },
+// design and locale come from the chosen theme (themes.json); the rest is fixed.
+const SETTINGS = {
   settings: {
     render_command: {
       typst_path: 'rendercv_output/NAME_IN_SNAKE_CASE_CV.typ',
@@ -134,7 +129,8 @@ export function cleanHandle(v: string, prefix: string): string {
 }
 
 export function toYaml(r: Resume): string {
-  const doc = { cv: toCv(r), ...REST };
+  const theme = getTheme(r.theme);
+  const doc = { cv: toCv(r), design: theme.design, locale: theme.locale, ...SETTINGS };
   return SCHEMA_COMMENT + YAML.stringify(doc, { lineWidth: 0 });
 }
 
@@ -252,8 +248,17 @@ export function fromYaml(text: string): ImportResult {
     if (objs.length < list.length && kind !== 'text') warnings.push(`Some entries in "${title}" had a different shape and were skipped.`);
   }
 
-  if (doc.design?.theme && doc.design.theme !== 'engineeringresumes')
-    warnings.push(`Your file uses the "${doc.design.theme}" theme. The builder previews and exports the engineeringresumes theme.`);
+  let theme = DEFAULT_THEME;
+  const wanted = doc.design?.theme;
+  if (wanted && THEMES.some((t) => t.id === wanted)) {
+    theme = wanted;
+    const custom = Object.keys(doc.design).filter((k) => k !== 'theme');
+    const builtIn = JSON.stringify(getTheme(wanted).design);
+    if (custom.length && JSON.stringify(doc.design) !== builtIn)
+      warnings.push(`Using the ${getTheme(wanted).label} template. Your own design tweaks (${custom.join(', ')}) aren't shown in the builder and won't be in the downloaded YAML.`);
+  } else if (wanted) {
+    warnings.push(`Your file uses a "${wanted}" theme the builder doesn't know, so it's shown with ${getTheme(DEFAULT_THEME).label}.`);
+  }
 
-  return { resume: { version: 1, header, sections }, warnings };
+  return { resume: { version: 1, theme, header, sections }, warnings };
 }
