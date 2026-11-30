@@ -6,6 +6,10 @@ or an exact tag such as `@v1.0.0` for a fixed version.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
+Web builder only; the workflow is unchanged.
+
 ### Added
 
 - **Templates** in the web builder: pick any of RenderCV's nine themes (Engineering Resumes, Classic, sb2nov, Engineering Classic, Harvard, ModernCV, Ember, Ink, Opal) from a gallery and the live preview, PDF and downloaded YAML all switch to it. Theme settings and templates are generated from RenderCV (`website/scripts/gen-themes.py`), so each one renders exactly like `rendercv render`. A theme's fonts load the first time it's picked. Imported YAML keeps its theme.
@@ -87,6 +91,7 @@ First public release.
 - The workflow loads its scripts from its own commit, so a pinned version always runs matching scripts.
 - `example_CV.yaml`, rendered and attached to every release as a sample.
 
+[1.5.0]: https://github.com/EndLess728/resume-builder/releases/tag/v1.5.0
 [1.4.0]: https://github.com/EndLess728/resume-builder/releases/tag/v1.4.0
 [1.3.0]: https://github.com/EndLess728/resume-builder/releases/tag/v1.3.0
 [1.2.1]: https://github.com/EndLess728/resume-builder/releases/tag/v1.2.1
