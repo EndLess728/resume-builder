@@ -1,0 +1,586 @@
+{
+  "generatedBy": "scripts/gen-themes.py with RenderCV 2.8",
+  "locale": {
+    "present": "present",
+    "lastUpdated": "Last updated on",
+    "monthNames": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "monthAbbreviations": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "June",
+      "July",
+      "Aug",
+      "Sept",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "year": "year",
+    "years": "years",
+    "month": "month",
+    "months": "months",
+    "phrases": {
+      "degree_with_area": "DEGREE in AREA"
+    }
+  },
+  "fontFiles": {
+    "EB Garamond": [
+      "EBGaramond-Bold.ttf",
+      "EBGaramond-BoldItalic.ttf",
+      "EBGaramond-Italic.ttf",
+      "EBGaramond-Regular.ttf"
+    ],
+    "Font Awesome 7": [
+      "Font Awesome 7 Brands-Regular-400.otf",
+      "Font Awesome 7 Free-Regular-400.otf",
+      "Font Awesome 7 Free-Solid-900.otf"
+    ],
+    "Fontin": [
+      "Fontin-Bold.otf",
+      "Fontin-Italic.otf",
+      "Fontin-Regular.otf"
+    ],
+    "Gentium Book Plus": [
+      "GentiumBookPlus-Bold.ttf",
+      "GentiumBookPlus-BoldItalic.ttf",
+      "GentiumBookPlus-Italic.ttf",
+      "GentiumBookPlus-Regular.ttf"
+    ],
+    "Lato": [
+      "Lato-Bold.ttf",
+      "Lato-BoldItalic.ttf",
+      "Lato-Italic.ttf",
+      "Lato-Regular.ttf"
+    ],
+    "New Computer Modern": [],
+    "Raleway": [
+      "Raleway-Bold.ttf",
+      "Raleway-BoldItalic.ttf",
+      "Raleway-Italic.ttf",
+      "Raleway-Regular.ttf"
+    ],
+    "Source Sans 3": [
+      "SourceSans3-Bold.ttf",
+      "SourceSans3-BoldItalic.ttf",
+      "SourceSans3-Italic.ttf",
+      "SourceSans3-Regular.ttf"
+    ],
+    "Ubuntu": [
+      "Ubuntu-Bold.ttf",
+      "Ubuntu-BoldItalic.ttf",
+      "Ubuntu-Italic.ttf",
+      "Ubuntu-Regular.ttf"
+    ],
+    "XCharter": [
+      "XCharter-Bold.otf",
+      "XCharter-BoldItalic.otf",
+      "XCharter-Italic.otf",
+      "XCharter-Regular.otf"
+    ]
+  },
+  "themes": [
+    {
+      "id": "engineeringresumes",
+      "label": "Engineering Resumes",
+      "blurb": "Clean, single column, ATS-friendly. The default.",
+      "design": {
+        "theme": "engineeringresumes",
+        "templates": {
+          "top_note": "*LAST_UPDATED MONTH_ABBREVIATION DAY, YEAR*"
+        },
+        "typography": {
+          "line_spacing": "0.4em"
+        }
+      },
+      "locale": {
+        "language": "english",
+        "last_updated": "Last updated on"
+      },
+      "lastUpdated": "Last updated on",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.7in,\n  page-bottom-margin: 0.7in,\n  page-left-margin: 0.7in,\n  page-right-margin: 0.7in,\n  page-show-footer: false,\n  page-show-top-note: true,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 0, 0),\n  colors-headline: rgb(0, 0, 0),\n  colors-connections: rgb(0, 0, 0),\n  colors-section-titles: rgb(0, 0, 0),\n  colors-links: rgb(0, 0, 0),\n  colors-footer: rgb(128, 128, 128),\n  colors-top-note: rgb(128, 128, 128),\n  typography-line-spacing: 0.4em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"XCharter\",\n  typography-font-family-name: \"XCharter\",\n  typography-font-family-headline: \"XCharter\",\n  typography-font-family-connections: \"XCharter\",\n  typography-font-family-section-titles: \"XCharter\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 25pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 10pt,\n  typography-font-size-section-titles: 1.2em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: false,\n  typography-bold-name: false,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: true,\n  links-underline: true,\n  links-show-external-link-icon: false,\n  header-alignment: center,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.7cm,\n  header-space-below-headline: 0.7cm,\n  header-space-below-connections: 0.7cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: false,\n  header-connections-display-urls-instead-of-usernames: true,\n  header-connections-separator: \"|\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"with_full_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.5cm,\n  section-titles-space-below: 0.3cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.15cm,\n  sections-space-between-regular-entries: 0.42cm,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0cm,\n  entries-space-between-columns: 0.1cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0.08cm,\n  entries-highlights-bullet:  text(13pt, [•], baseline: -0.6pt) ,\n  entries-highlights-nested-bullet:  text(13pt, [•], baseline: -0.6pt) ,\n  entries-highlights-space-left: 0cm,\n  entries-highlights-space-above: 0.08cm,\n  entries-highlights-space-between-items: 0.08cm,\n  entries-highlights-space-between-bullet-and-text: 0.3em,",
+      "fonts": [
+        "XCharter"
+      ],
+      "icons": false,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": false,
+        "displayUrls": true,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED MONTH_ABBREVIATION DAY, YEAR*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION**, DEGREE_WITH_AREA -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- **LOCATION**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**POSITION**, COMPANY -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "classic",
+      "label": "Classic",
+      "blurb": "Blue accents with icons and time spans.",
+      "design": {
+        "theme": "classic"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.7in,\n  page-bottom-margin: 0.7in,\n  page-left-margin: 0.7in,\n  page-right-margin: 0.7in,\n  page-show-footer: true,\n  page-show-top-note: true,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 79, 144),\n  colors-headline: rgb(0, 79, 144),\n  colors-connections: rgb(0, 79, 144),\n  colors-section-titles: rgb(0, 79, 144),\n  colors-links: rgb(0, 79, 144),\n  colors-footer: rgb(128, 128, 128),\n  colors-top-note: rgb(128, 128, 128),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"Source Sans 3\",\n  typography-font-family-name: \"Source Sans 3\",\n  typography-font-family-headline: \"Source Sans 3\",\n  typography-font-family-connections: \"Source Sans 3\",\n  typography-font-family-section-titles: \"Source Sans 3\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 30pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 10pt,\n  typography-font-size-section-titles: 1.4em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: false,\n  typography-bold-name: true,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: true,\n  links-underline: false,\n  links-show-external-link-icon: false,\n  header-alignment: center,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.7cm,\n  header-space-below-headline: 0.7cm,\n  header-space-below-connections: 0.7cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: true,\n  header-connections-display-urls-instead-of-usernames: false,\n  header-connections-separator: \"\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"with_partial_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.5cm,\n  section-titles-space-below: 0.3cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1.2em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0.2cm,\n  entries-space-between-columns: 0.1cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: true,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0cm,\n  entries-highlights-bullet:  \"•\" ,\n  entries-highlights-nested-bullet:  \"•\" ,\n  entries-highlights-space-left: 0.15cm,\n  entries-highlights-space-above: 0cm,\n  entries-highlights-space-between-items: 0cm,\n  entries-highlights-space-between-bullet-and-text: 0.5em,",
+      "fonts": [
+        "Source Sans 3"
+      ],
+      "icons": true,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": true,
+        "displayUrls": false,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [
+        "experience"
+      ],
+      "shortSecondRow": true,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION**, AREA\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": "**DEGREE**",
+          "date_and_location_column": "LOCATION\nDATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "LOCATION\nDATE"
+        },
+        "experience_entry": {
+          "main_column": "**COMPANY**, POSITION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "LOCATION\nDATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "sb2nov",
+      "label": "sb2nov",
+      "blurb": "The popular LaTeX resume look.",
+      "design": {
+        "theme": "sb2nov"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.7in,\n  page-bottom-margin: 0.7in,\n  page-left-margin: 0.7in,\n  page-right-margin: 0.7in,\n  page-show-footer: true,\n  page-show-top-note: true,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 0, 0),\n  colors-headline: rgb(0, 0, 0),\n  colors-connections: rgb(0, 0, 0),\n  colors-section-titles: rgb(0, 0, 0),\n  colors-links: rgb(0, 0, 0),\n  colors-footer: rgb(128, 128, 128),\n  colors-top-note: rgb(128, 128, 128),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"New Computer Modern\",\n  typography-font-family-name: \"New Computer Modern\",\n  typography-font-family-headline: \"New Computer Modern\",\n  typography-font-family-connections: \"New Computer Modern\",\n  typography-font-family-section-titles: \"New Computer Modern\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 30pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 10pt,\n  typography-font-size-section-titles: 1.4em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: false,\n  typography-bold-name: true,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: true,\n  links-underline: true,\n  links-show-external-link-icon: false,\n  header-alignment: center,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.7cm,\n  header-space-below-headline: 0.7cm,\n  header-space-below-connections: 0.7cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: false,\n  header-connections-display-urls-instead-of-usernames: true,\n  header-connections-separator: \"•\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"with_full_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.5cm,\n  section-titles-space-below: 0.3cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1.2em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0.2cm,\n  entries-space-between-columns: 0.1cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0cm,\n  entries-highlights-bullet:  \"◦\" ,\n  entries-highlights-nested-bullet:  \"◦\" ,\n  entries-highlights-space-left: 0.15cm,\n  entries-highlights-space-above: 0cm,\n  entries-highlights-space-between-items: 0cm,\n  entries-highlights-space-between-bullet-and-text: 0.5em,",
+      "fonts": [
+        "New Computer Modern"
+      ],
+      "icons": false,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": false,
+        "displayUrls": true,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION**\n*DEGREE* *in* *AREA*\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "*LOCATION*\n*DATE*"
+        },
+        "normal_entry": {
+          "main_column": "**NAME**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "*LOCATION*\n*DATE*"
+        },
+        "experience_entry": {
+          "main_column": "**POSITION**\n*COMPANY*\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "*LOCATION*\n*DATE*"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "engineeringclassic",
+      "label": "Engineering Classic",
+      "blurb": "Light, airy and blue, with icons.",
+      "design": {
+        "theme": "engineeringclassic"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.7in,\n  page-bottom-margin: 0.7in,\n  page-left-margin: 0.7in,\n  page-right-margin: 0.7in,\n  page-show-footer: true,\n  page-show-top-note: true,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 79, 144),\n  colors-headline: rgb(0, 79, 144),\n  colors-connections: rgb(0, 79, 144),\n  colors-section-titles: rgb(0, 79, 144),\n  colors-links: rgb(0, 79, 144),\n  colors-footer: rgb(128, 128, 128),\n  colors-top-note: rgb(128, 128, 128),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"Raleway\",\n  typography-font-family-name: \"Raleway\",\n  typography-font-family-headline: \"Raleway\",\n  typography-font-family-connections: \"Raleway\",\n  typography-font-family-section-titles: \"Raleway\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 30pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 10pt,\n  typography-font-size-section-titles: 1.4em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: false,\n  typography-bold-name: false,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: false,\n  links-underline: false,\n  links-show-external-link-icon: false,\n  header-alignment: left,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.7cm,\n  header-space-below-headline: 0.7cm,\n  header-space-below-connections: 0.7cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: true,\n  header-connections-display-urls-instead-of-usernames: false,\n  header-connections-separator: \"\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"with_full_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.5cm,\n  section-titles-space-below: 0.3cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1.2em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0.2cm,\n  entries-space-between-columns: 0.1cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0.12cm,\n  entries-highlights-bullet:  \"•\" ,\n  entries-highlights-nested-bullet:  \"•\" ,\n  entries-highlights-space-left: 0cm,\n  entries-highlights-space-above: 0.12cm,\n  entries-highlights-space-between-items: 0.12cm,\n  entries-highlights-space-between-bullet-and-text: 0.5em,",
+      "fonts": [
+        "Raleway"
+      ],
+      "icons": true,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": true,
+        "displayUrls": false,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION**, DEGREE_WITH_AREA -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- **LOCATION**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**POSITION**, COMPANY -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "harvard",
+      "label": "Harvard",
+      "blurb": "Traditional serif, centred headings.",
+      "design": {
+        "theme": "harvard"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.5in,\n  page-bottom-margin: 0.5in,\n  page-left-margin: 0.5in,\n  page-right-margin: 0.5in,\n  page-show-footer: true,\n  page-show-top-note: false,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 0, 0),\n  colors-headline: rgb(0, 0, 0),\n  colors-connections: rgb(0, 0, 0),\n  colors-section-titles: rgb(0, 0, 0),\n  colors-links: rgb(0, 0, 0),\n  colors-footer: rgb(128, 128, 128),\n  colors-top-note: rgb(128, 128, 128),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"XCharter\",\n  typography-font-family-name: \"XCharter\",\n  typography-font-family-headline: \"XCharter\",\n  typography-font-family-connections: \"XCharter\",\n  typography-font-family-section-titles: \"XCharter\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 25pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 9pt,\n  typography-font-size-section-titles: 1.3em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: false,\n  typography-bold-name: true,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: true,\n  links-underline: false,\n  links-show-external-link-icon: false,\n  header-alignment: center,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.5cm,\n  header-space-below-headline: 0.5cm,\n  header-space-below-connections: 0.5cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: false,\n  header-connections-display-urls-instead-of-usernames: false,\n  header-connections-separator: \"•\",\n  header-connections-space-between-connections: 0.4cm,\n  section-titles-type: \"centered_with_centered_partial_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.5cm,\n  section-titles-space-below: 0.2cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0.2cm,\n  entries-space-between-columns: 0.1cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0cm,\n  entries-highlights-bullet:  \"•\" ,\n  entries-highlights-nested-bullet:  \"•\" ,\n  entries-highlights-space-left: 0.15cm,\n  entries-highlights-space-above: 0cm,\n  entries-highlights-space-between-items: 0cm,\n  entries-highlights-space-between-bullet-and-text: 0.5em,",
+      "fonts": [
+        "XCharter"
+      ],
+      "icons": false,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": false,
+        "displayUrls": false,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION**, DEGREE_WITH_AREA -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": "**DEGREE**",
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- **LOCATION**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**COMPANY**, POSITION -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "moderncv",
+      "label": "ModernCV",
+      "blurb": "Dates in a left column, with icons.",
+      "design": {
+        "theme": "moderncv"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.7in,\n  page-bottom-margin: 0.7in,\n  page-left-margin: 0.7in,\n  page-right-margin: 0.7in,\n  page-show-footer: true,\n  page-show-top-note: true,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 79, 144),\n  colors-headline: rgb(0, 79, 144),\n  colors-connections: rgb(0, 79, 144),\n  colors-section-titles: rgb(0, 79, 144),\n  colors-links: rgb(0, 79, 144),\n  colors-footer: rgb(128, 128, 128),\n  colors-top-note: rgb(128, 128, 128),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"Fontin\",\n  typography-font-family-name: \"Fontin\",\n  typography-font-family-headline: \"Fontin\",\n  typography-font-family-connections: \"Fontin\",\n  typography-font-family-section-titles: \"Fontin\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 25pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 10pt,\n  typography-font-size-section-titles: 1.4em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: false,\n  typography-bold-name: false,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: false,\n  links-underline: true,\n  links-show-external-link-icon: false,\n  header-alignment: left,\n  header-photo-width: 4.15cm,\n  header-space-below-name: 0.7cm,\n  header-space-below-headline: 0.7cm,\n  header-space-below-connections: 0.7cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: true,\n  header-connections-display-urls-instead-of-usernames: false,\n  header-connections-separator: \"\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"moderncv\",\n  section-titles-line-thickness: 0.15cm,\n  section-titles-space-above: 0.55cm,\n  section-titles-space-below: 0.3cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1.2em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0cm,\n  entries-space-between-columns: 0.3cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0.1cm,\n  entries-highlights-bullet:  \"•\" ,\n  entries-highlights-nested-bullet:  \"•\" ,\n  entries-highlights-space-left: 0cm,\n  entries-highlights-space-above: 0.15cm,\n  entries-highlights-space-between-items: 0.1cm,\n  entries-highlights-space-between-bullet-and-text: 0.3em,",
+      "fonts": [
+        "Fontin"
+      ],
+      "icons": true,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": true,
+        "displayUrls": false,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION**, DEGREE_WITH_AREA -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- **LOCATION**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**POSITION**, COMPANY -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "ember",
+      "label": "Ember",
+      "blurb": "Warm red accents, serif headings.",
+      "design": {
+        "theme": "ember"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.6in,\n  page-bottom-margin: 0.6in,\n  page-left-margin: 0.6in,\n  page-right-margin: 0.6in,\n  page-show-footer: true,\n  page-show-top-note: true,\n  colors-body: rgb(35, 31, 32),\n  colors-name: rgb(155, 35, 25),\n  colors-headline: rgb(90, 60, 55),\n  colors-connections: rgb(100, 75, 68),\n  colors-section-titles: rgb(155, 35, 25),\n  colors-links: rgb(155, 35, 25),\n  colors-footer: rgb(140, 125, 118),\n  colors-top-note: rgb(140, 125, 118),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"justified-with-no-hyphenation\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"Ubuntu\",\n  typography-font-family-name: \"Gentium Book Plus\",\n  typography-font-family-headline: \"Gentium Book Plus\",\n  typography-font-family-connections: \"Ubuntu\",\n  typography-font-family-section-titles: \"Ubuntu\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 30pt,\n  typography-font-size-headline: 10.5pt,\n  typography-font-size-connections: 9pt,\n  typography-font-size-section-titles: 1.25em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: true,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: true,\n  typography-bold-name: true,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: false,\n  links-underline: true,\n  links-show-external-link-icon: false,\n  header-alignment: center,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.5cm,\n  header-space-below-headline: 0.4cm,\n  header-space-below-connections: 0.6cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: false,\n  header-connections-display-urls-instead-of-usernames: false,\n  header-connections-separator: \"·\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"centered_without_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.55cm,\n  section-titles-space-below: 0.25cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1.1em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0.1cm,\n  entries-space-between-columns: 0.15cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0.05cm,\n  entries-highlights-bullet:  \"◆\" ,\n  entries-highlights-nested-bullet:  \"◦\" ,\n  entries-highlights-space-left: 0.15cm,\n  entries-highlights-space-above: 0.05cm,\n  entries-highlights-space-between-items: 0.04cm,\n  entries-highlights-space-between-bullet-and-text: 0.5em,",
+      "fonts": [
+        "Gentium Book Plus",
+        "Ubuntu"
+      ],
+      "icons": false,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": false,
+        "displayUrls": false,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION** -- LOCATION\n*DEGREE_WITH_AREA*\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**COMPANY** -- LOCATION\n*POSITION*\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "ink",
+      "label": "Ink",
+      "blurb": "Small-caps serif, editorial feel.",
+      "design": {
+        "theme": "ink"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.6in,\n  page-bottom-margin: 0.6in,\n  page-left-margin: 0.6in,\n  page-right-margin: 0.6in,\n  page-show-footer: true,\n  page-show-top-note: true,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(42, 24, 82),\n  colors-headline: rgb(42, 24, 82),\n  colors-connections: rgb(70, 50, 110),\n  colors-section-titles: rgb(42, 24, 82),\n  colors-links: rgb(42, 24, 82),\n  colors-footer: rgb(120, 100, 140),\n  colors-top-note: rgb(120, 100, 140),\n  typography-line-spacing: 0.55em,\n  typography-alignment: \"justified\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"EB Garamond\",\n  typography-font-family-name: \"EB Garamond\",\n  typography-font-family-headline: \"EB Garamond\",\n  typography-font-family-connections: \"EB Garamond\",\n  typography-font-family-section-titles: \"EB Garamond\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 32pt,\n  typography-font-size-headline: 11pt,\n  typography-font-size-connections: 10pt,\n  typography-font-size-section-titles: 1.4em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: false,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: true,\n  typography-bold-name: true,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: true,\n  links-underline: true,\n  links-show-external-link-icon: false,\n  header-alignment: left,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.5cm,\n  header-space-below-headline: 0.4cm,\n  header-space-below-connections: 0.5cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: false,\n  header-connections-display-urls-instead-of-usernames: true,\n  header-connections-separator: \"|\",\n  header-connections-space-between-connections: 0.4cm,\n  section-titles-type: \"without_line\",\n  section-titles-line-thickness: 0.5pt,\n  section-titles-space-above: 0.5cm,\n  section-titles-space-below: 0.2cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.2em,\n  sections-space-between-regular-entries: 1em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0cm,\n  entries-space-between-columns: 0.2cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: false,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0.06cm,\n  entries-highlights-bullet:  \"•\" ,\n  entries-highlights-nested-bullet:  \"•\" ,\n  entries-highlights-space-left: 0cm,\n  entries-highlights-space-above: 0.06cm,\n  entries-highlights-space-between-items: 0.06cm,\n  entries-highlights-space-between-bullet-and-text: 0.4em,",
+      "fonts": [
+        "EB Garamond"
+      ],
+      "icons": false,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": false,
+        "displayUrls": true,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": false,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION** -- LOCATION\n*DEGREE_WITH_AREA*\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- **LOCATION**\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**COMPANY** -- LOCATION\n*POSITION*\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    },
+    {
+      "id": "opal",
+      "label": "Opal",
+      "blurb": "Teal accents and centred headings.",
+      "design": {
+        "theme": "opal"
+      },
+      "locale": {
+        "language": "english"
+      },
+      "lastUpdated": "Last updated in",
+      "settings": "  locale-catalog-language: \"en\",\n  text-direction: ltr,\n  page-size: \"us-letter\",\n  page-top-margin: 0.65in,\n  page-bottom-margin: 0.65in,\n  page-left-margin: 0.65in,\n  page-right-margin: 0.65in,\n  page-show-footer: false,\n  page-show-top-note: false,\n  colors-body: rgb(0, 0, 0),\n  colors-name: rgb(0, 100, 90),\n  colors-headline: rgb(0, 80, 72),\n  colors-connections: rgb(0, 80, 72),\n  colors-section-titles: rgb(0, 100, 90),\n  colors-links: rgb(0, 100, 90),\n  colors-footer: rgb(100, 140, 135),\n  colors-top-note: rgb(100, 140, 135),\n  typography-line-spacing: 0.6em,\n  typography-alignment: \"left\",\n  typography-date-and-location-column-alignment: right,\n  typography-font-family-body: \"Lato\",\n  typography-font-family-name: \"Lato\",\n  typography-font-family-headline: \"Lato\",\n  typography-font-family-connections: \"Lato\",\n  typography-font-family-section-titles: \"Lato\",\n  typography-font-size-body: 10pt,\n  typography-font-size-name: 26pt,\n  typography-font-size-headline: 10pt,\n  typography-font-size-connections: 9pt,\n  typography-font-size-section-titles: 1.2em,\n  typography-small-caps-name: false,\n  typography-small-caps-headline: true,\n  typography-small-caps-connections: false,\n  typography-small-caps-section-titles: true,\n  typography-bold-name: true,\n  typography-bold-headline: false,\n  typography-bold-connections: false,\n  typography-bold-section-titles: false,\n  links-underline: false,\n  links-show-external-link-icon: false,\n  header-alignment: center,\n  header-photo-width: 3.5cm,\n  header-space-below-name: 0.3cm,\n  header-space-below-headline: 0.3cm,\n  header-space-below-connections: 0.6cm,\n  header-connections-hyperlink: true,\n  header-connections-show-icons: true,\n  header-connections-display-urls-instead-of-usernames: false,\n  header-connections-separator: \"•\",\n  header-connections-space-between-connections: 0.5cm,\n  section-titles-type: \"centered_without_line\",\n  section-titles-line-thickness: 0.4pt,\n  section-titles-space-above: 0.55cm,\n  section-titles-space-below: 0.25cm,\n  sections-allow-page-break: true,\n  sections-space-between-text-based-entries: 0.3em,\n  sections-space-between-regular-entries: 1.1em,\n  entries-date-and-location-width: 4.15cm,\n  entries-side-space: 0.15cm,\n  entries-space-between-columns: 0.1cm,\n  entries-allow-page-break: false,\n  entries-short-second-row: true,\n  entries-degree-width: 1cm,\n  entries-summary-space-left: 0cm,\n  entries-summary-space-above: 0.04cm,\n  entries-highlights-bullet:  \"◦\" ,\n  entries-highlights-nested-bullet:  \"◦\" ,\n  entries-highlights-space-left: 0.15cm,\n  entries-highlights-space-above: 0.04cm,\n  entries-highlights-space-between-items: 0.04cm,\n  entries-highlights-space-between-bullet-and-text: 0.5em,",
+      "fonts": [
+        "Lato"
+      ],
+      "icons": true,
+      "connections": {
+        "hyperlink": true,
+        "showIcons": true,
+        "displayUrls": false,
+        "phoneFormat": "national"
+      },
+      "showTimeSpansIn": [],
+      "shortSecondRow": true,
+      "templates": {
+        "footer": "*NAME -- PAGE_NUMBER/TOTAL_PAGES*",
+        "top_note": "*LAST_UPDATED CURRENT_DATE*",
+        "single_date": "MONTH_ABBREVIATION YEAR",
+        "date_range": "START_DATE – END_DATE",
+        "time_span": "HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        "one_line_entry": {
+          "main_column": "**LABEL:** DETAILS"
+        },
+        "education_entry": {
+          "main_column": "**INSTITUTION** -- LOCATION\nDEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS",
+          "degree_column": null,
+          "date_and_location_column": "DATE"
+        },
+        "normal_entry": {
+          "main_column": "**NAME** -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "experience_entry": {
+          "main_column": "**COMPANY**, *POSITION* -- LOCATION\nSUMMARY\nHIGHLIGHTS",
+          "date_and_location_column": "DATE"
+        },
+        "publication_entry": {
+          "main_column": "**TITLE**\nSUMMARY\nAUTHORS\nURL (JOURNAL)",
+          "date_and_location_column": "DATE"
+        }
+      },
+      "pdfTitle": "NAME - CV"
+    }
+  ]
+}

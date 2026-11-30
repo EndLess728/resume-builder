@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
 import { TypstClient } from '../compiler';
 import { emptyResume, newSection, SECTION_KINDS, type Header, type Resume, type Section, type SectionKind } from '../model';
-import { renderTypst } from '../render';
+import { DEFAULT_THEME, getTheme, renderTypst } from '../render';
 import { fromYaml, toCv, toYaml } from '../rendercv';
 import exampleYaml from '../example_CV.yaml?raw';
 import { Field } from './fields';
 import { SectionEditor } from './SectionEditor';
 import { Dropzone } from './Dropzone';
+import { TemplatePicker } from './TemplatePicker';
 import '../builder.css';
 
 const STORAGE_KEY = 'resume-builder:draft:v1';
@@ -65,11 +66,16 @@ export default function Builder() {
   const [updating, setUpdating] = useState(false);
   const [busyPdf, setBusyPdf] = useState(false);
   const [reading, setReading] = useState<string | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [fontsLoading, setFontsLoading] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'info' | 'warn' | 'error'; text: string; items?: string[] } | null>(null);
   const client = useRef<TypstClient | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const source = useMemo(() => renderTypst(toCv(resume)), [resume]);
+  const theme = getTheme(resume.theme ?? DEFAULT_THEME);
+  const source = useMemo(() => renderTypst(toCv(resume), theme.id), [resume]);
+  const fonts = useMemo(() => [...theme.fonts, ...(theme.icons ? ['Font Awesome 7'] : [])], [theme.id]);
+  const setTheme = (id: string) => setResume((r) => ({ ...r, theme: id }));
   const isEmpty = !resume.header.name && resume.sections.every((s) => ('text' in s ? !s.text.trim() : s.items.every((i: any) => Object.entries(i).every(([k, v]) => k === 'id' || !v))));
 
   // Start the compiler once.
@@ -77,6 +83,7 @@ export default function Builder() {
     const c = new TypstClient();
     client.current = c;
     c.onStatus = (status, error) => setEngine({ status, error });
+    c.onFonts = setFontsLoading;
     c.onPreview = (p, err) => {
       setUpdating(false);
       setPreviewError(err && friendlyError(err));
@@ -90,7 +97,7 @@ export default function Builder() {
     save(resume);
     if (engine.status !== 'ready') return;
     setUpdating(true);
-    const t = setTimeout(() => client.current?.preview(source), 250);
+    const t = setTimeout(() => client.current?.preview(source, fonts), 250);
     return () => clearTimeout(t);
   }, [source, engine.status]);
 
@@ -101,9 +108,9 @@ export default function Builder() {
   const setHeader = (k: keyof Header) => (v: string) => setResume((r) => ({ ...r, header: { ...r.header, [k]: v } }));
   const setSections = (fn: (s: Section[]) => Section[]) => setResume((r) => ({ ...r, sections: fn(r.sections) }));
 
-  const replaceAll = (next: Resume, msg?: typeof notice) => {
+  const replaceAll = (next: Resume, msg?: typeof notice, keepTheme = true) => {
     if (!isEmpty && !confirm('This replaces everything in the form. Continue?')) return;
-    setResume(next);
+    setResume(keepTheme ? { ...next, theme: resume.theme } : next);
     setNotice(msg ?? null);
   };
 
@@ -113,7 +120,7 @@ export default function Builder() {
     if (/\.ya?ml$/i.test(file.name)) {
       try {
         const { resume: r, warnings } = fromYaml(await file.text());
-        replaceAll(r, warnings.length ? { kind: 'warn', text: `Imported ${file.name}, with a few things left out:`, items: warnings } : { kind: 'info', text: `Imported ${file.name}.` });
+        replaceAll(r, warnings.length ? { kind: 'warn', text: `Imported ${file.name}, with a few things left out:`, items: warnings } : { kind: 'info', text: `Imported ${file.name}.` }, false);
       } catch (e: any) {
         setNotice({ kind: 'error', text: `Couldn't read ${file.name}: ${e.message}` });
       }
@@ -140,7 +147,7 @@ export default function Builder() {
     if (!client.current || engine.status !== 'ready') return;
     setBusyPdf(true);
     try {
-      download((await client.current.pdf(source)) as Uint8Array<ArrayBuffer>, `${fileBase(resume.header.name)}.pdf`, 'application/pdf');
+      download((await client.current.pdf(source, fonts)) as Uint8Array<ArrayBuffer>, `${fileBase(resume.header.name)}.pdf`, 'application/pdf');
     } catch (e: any) {
       setNotice({ kind: 'error', text: `Couldn't make the PDF: ${friendlyError(e.message)}` });
     } finally {
@@ -172,6 +179,9 @@ export default function Builder() {
             onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
         </div>
         <div className="rb-toolbar-group">
+          <button type="button" className="rb-template-btn" onClick={() => setPickerOpen(true)} aria-haspopup="dialog">
+            <span className="rb-template-label">Template:</span> {theme.label} <span aria-hidden>▾</span>
+          </button>
           <button type="button" onClick={() => download(toYaml(resume), `${fileBase(h.name)}.yaml`, 'text/yaml')}
             title="For the GitHub workflow: drop this file into your resume repo">Download YAML</button>
           <button type="button" className="rb-primary" onClick={downloadPdf} disabled={engine.status !== 'ready' || busyPdf}>
@@ -245,7 +255,9 @@ export default function Builder() {
             {engine.status === 'failed' && <span className="rb-error">The preview engine couldn't start: {engine.error}. Try a recent Chrome, Edge, Firefox or Safari.</span>}
             {engine.status === 'ready' && (previewError
               ? <span className="rb-error">Preview error: {previewError}</span>
-              : <span>{updating ? <><span className="rb-spinner" /> Updating…</> : `Live preview · ${pages.length} page${pages.length === 1 ? '' : 's'}`}</span>)}
+              : <span>{fontsLoading ? <><span className="rb-spinner" /> Loading fonts for {theme.label}…</>
+                : updating ? <><span className="rb-spinner" /> Updating…</> : `Live preview · ${pages.length} page${pages.length === 1 ? '' : 's'}`}</span>)}
+            <button type="button" className="rb-link rb-preview-theme" onClick={() => setPickerOpen(true)}>{theme.label} · change</button>
           </div>
           <div className={`rb-pages${updating ? ' rb-stale' : ''}`}>
             {pageUrls.map((u, i) => <img key={u} src={u} alt={`Resume page ${i + 1}`} className="rb-page" />)}
@@ -253,6 +265,8 @@ export default function Builder() {
           </div>
         </div>
       </div>
+
+      <TemplatePicker open={pickerOpen} current={theme.id} onPick={setTheme} onClose={() => setPickerOpen(false)} />
 
       <nav className="rb-tabs" aria-label="Switch view">
         <button type="button" aria-pressed={tab === 'edit'} onClick={() => setTab('edit')}>Edit</button>

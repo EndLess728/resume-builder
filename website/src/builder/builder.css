@@ -254,6 +254,88 @@
 @keyframes rb-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .rb-spinner { animation-duration: 2s; } }
 
+/* template picker */
+.rb-template-label { color: var(--rb-muted); }
+.rb-preview-status { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.rb-preview-theme { font-size: var(--sl-text-xs); }
+.rb-picker {
+  width: min(64rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--rb-border);
+  border-radius: 0.75rem;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-gray-2);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+.rb-picker::backdrop { background: rgb(0 0 0 / 0.5); backdrop-filter: blur(2px); }
+.rb-picker[open] { animation: rb-fade 0.12s ease-out; }
+.rb-picker-inner { display: flex; flex-direction: column; max-height: calc(100dvh - 2rem); }
+.rb-picker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--rb-border);
+}
+.rb-picker-head h2 { font-size: var(--sl-text-xl); color: var(--sl-color-white); margin: 0; }
+.rb-picker-head p { font-size: var(--sl-text-sm); color: var(--rb-muted); margin: 0.25rem 0 0; }
+.rb-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1.1rem;
+  padding: 1.25rem;
+  overflow: auto;
+}
+.rb-theme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.5rem 0.5rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.rb-theme:hover { background: var(--rb-card); }
+.rb-theme:focus-visible { outline: none; border-color: var(--sl-color-accent); }
+.rb-theme[aria-pressed='true'] { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+.rb-theme-img { position: relative; display: block; margin-bottom: 0.4rem; }
+.rb-theme-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8.5 / 11;
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25), 0 4px 14px rgb(0 0 0 / 0.1);
+}
+.rb-theme-current {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+}
+.rb-theme-name { font-weight: 600; color: var(--sl-color-white); }
+.rb-theme-blurb { font-size: var(--sl-text-xs); color: var(--rb-muted); line-height: 1.4; }
+@media (max-width: 36rem) {
+  .rb-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding: 0.75rem; }
+  .rb-theme-blurb { display: none; }
+  .rb-template-label { display: none; }
+}
+
 /* upload drop zone */
 .rb-drop {
   display: flex;

@@ -6,6 +6,10 @@ or an exact tag such as `@v1.0.0` for a fixed version.
 
 ## [Unreleased]
 
+### Added
+
+- **Templates** in the web builder: pick any of RenderCV's nine themes (Engineering Resumes, Classic, sb2nov, Engineering Classic, Harvard, ModernCV, Ember, Ink, Opal) from a gallery and the live preview, PDF and downloaded YAML all switch to it. Theme settings and templates are generated from RenderCV (`website/scripts/gen-themes.py`), so each one renders exactly like `rendercv render`. A theme's fonts load the first time it's picked. Imported YAML keeps its theme.
+
 ## [1.4.0] - 2026-11-27
 
 Web builder only; the workflow is unchanged.

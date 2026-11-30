@@ -1,27 +1,53 @@
 // Turns a RenderCV `cv:` object into the Typst source RenderCV itself would
-// generate for the `engineeringresumes` theme with this repo's design settings
-// (see example_CV.yaml). The output imports @preview/rendercv, exactly like
-// `rendercv render`, so the browser and CI produce the same PDF.
+// generate, for any built-in RenderCV theme. Theme settings and templates come
+// from themes.json, which scripts/gen-themes.py generates from RenderCV. The
+// output imports @preview/rendercv, exactly like `rendercv render`, so the
+// browser and the GitHub workflow produce the same PDF.
 //
 // Ports the relevant parts of rendercv/renderer/templater/*:
-// entry_templates_from_input.py, string_processor.py, date.py, connections.py.
+// entry_templates_from_input.py, string_processor.py, date.py, connections.py,
+// footer_and_top_note.py.
 
 import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
 import { markdownToTypst } from './markdown';
+import themeData from './themes.json';
 
 export const RENDERCV_TYPST_VERSION = '0.3.0'; // bundled with RenderCV 2.8
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+type EntryTemplates = Record<string, string | null>;
+export interface Theme {
+  id: string;
+  label: string;
+  blurb: string;
+  design: Record<string, unknown>;
+  locale: Record<string, unknown>;
+  lastUpdated: string;
+  settings: string;
+  fonts: string[];
+  icons: boolean;
+  connections: { hyperlink: boolean; showIcons: boolean; displayUrls: boolean; phoneFormat: string };
+  showTimeSpansIn: string[];
+  shortSecondRow: boolean;
+  templates: {
+    footer: string;
+    top_note: string;
+    single_date: string;
+    date_range: string;
+    time_span: string;
+    one_line_entry: EntryTemplates;
+    education_entry: EntryTemplates;
+    normal_entry: EntryTemplates;
+    experience_entry: EntryTemplates;
+    publication_entry: EntryTemplates;
+  };
+  pdfTitle: string;
+}
 
-// design.templates for engineeringresumes, plus RenderCV defaults it doesn't override
-const TEMPLATES = {
-  experience: { main_column: '**POSITION**, COMPANY -- LOCATION\nSUMMARY\nHIGHLIGHTS', date_and_location_column: 'DATE' },
-  education: { main_column: '**INSTITUTION**, DEGREE_WITH_AREA -- LOCATION\nSUMMARY\nHIGHLIGHTS', date_and_location_column: 'DATE' },
-  normal: { main_column: '**NAME** -- **LOCATION**\nSUMMARY\nHIGHLIGHTS', date_and_location_column: 'DATE' },
-  one_line: { main_column: '**LABEL:** DETAILS' },
-} as const;
-const PHRASES: Record<string, string> = { DEGREE_WITH_AREA: 'DEGREE in AREA' };
-const DATE_RANGE = 'START_DATE – END_DATE';
+export const THEMES = themeData.themes as Theme[];
+export const DEFAULT_THEME = 'engineeringresumes';
+export const FONT_FILES = themeData.fontFiles as Record<string, string[]>;
+const LOCALE = themeData.locale;
+export const getTheme = (id?: string) => THEMES.find((t) => t.id === id) ?? THEMES.find((t) => t.id === DEFAULT_THEME)!;
 
 export type CvEntry = string | Record<string, any>;
 export interface Cv {
@@ -97,25 +123,71 @@ function removeMissing(templates: Record<string, string>, fields: Record<string,
 
 // ---------- dates ----------
 
-function dateObject(d: string): [number, number] | null {
-  let m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d);
-  if (m) return [+m[1], +m[2]];
+/** RenderCV's get_date_object: [year, month, day], with "present" = today. */
+function dateObject(d: string | number, today?: Date): [number, number, number] | null {
+  if (typeof d === 'number') return [d, 1, 1];
+  if (d === 'present' && today) return [today.getFullYear(), today.getMonth() + 1, today.getDate()];
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  if (m) return [+m[1], +m[2], +m[3]];
+  m = /^(\d{4})-(\d{2})$/.exec(d);
+  if (m) return [+m[1], +m[2], 1];
   m = /^(\d{4})$/.exec(d);
-  if (m) return [+m[1], 1];
+  if (m) return [+m[1], 1, 1];
   return null;
 }
 
-function formatSingleDate(d: string | number): string {
-  if (typeof d === 'number') return String(d);
-  if (d === 'present') return 'present';
-  const o = dateObject(String(d));
-  return o ? `${MONTHS[o[1] - 1]} ${o[0]}` : String(d);
+function datePlaceholders([year, month, day]: [number, number, number]): Record<string, string> {
+  return {
+    MONTH_NAME: LOCALE.monthNames[month - 1],
+    MONTH_ABBREVIATION: LOCALE.monthAbbreviations[month - 1],
+    MONTH: String(month),
+    MONTH_IN_TWO_DIGITS: String(month).padStart(2, '0'),
+    DAY: String(day),
+    DAY_IN_TWO_DIGITS: String(day).padStart(2, '0'),
+    YEAR: String(year),
+    YEAR_IN_TWO_DIGITS: String(year).slice(-2),
+  };
 }
 
-function formatRangeSide(d: string | number): string {
+const dateString = (o: [number, number, number], t: Theme) => substitute(t.templates.single_date, datePlaceholders(o));
+
+function formatSingleDate(d: string | number, t: Theme): string {
   if (typeof d === 'number') return String(d);
-  if (d === 'present') return 'present';
-  return formatSingleDate(d);
+  if (d === 'present') return LOCALE.present;
+  const o = dateObject(String(d));
+  return o ? dateString(o, t) : String(d);
+}
+
+function formatRangeSide(d: string | number, t: Theme): string {
+  if (typeof d === 'number') return String(d);
+  if (d === 'present') return LOCALE.present;
+  return formatSingleDate(d, t);
+}
+
+function timeSpan(start: string | number, end: string | number, t: Theme, today: Date): string {
+  const a = dateObject(start, today);
+  const b = dateObject(end, today);
+  if (!a || !b) return '';
+  if (typeof start === 'number' || typeof end === 'number') {
+    const years = b[0] - a[0];
+    return substitute(t.templates.time_span, {
+      HOW_MANY_YEARS: years < 2 ? '1' : String(years),
+      YEARS: years < 2 ? LOCALE.year : LOCALE.years,
+      HOW_MANY_MONTHS: '',
+      MONTHS: '',
+    });
+  }
+  const days = Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+  let years = Math.floor(days / 365);
+  let months = Math.floor((days % 365) / 30) + 1;
+  years += Math.floor(months / 12);
+  months %= 12;
+  return substitute(t.templates.time_span, {
+    HOW_MANY_YEARS: years === 0 ? '' : String(years),
+    YEARS: years === 0 ? '' : years === 1 ? LOCALE.year : LOCALE.years,
+    HOW_MANY_MONTHS: months === 0 ? '' : String(months),
+    MONTHS: months === 0 ? '' : months === 1 ? LOCALE.month : LOCALE.months,
+  });
 }
 
 /** RenderCV's check_and_adjust_dates: returns the normalised {date,start,end}. */
@@ -138,7 +210,7 @@ export function dateOrder(start: any, end: any): boolean {
   const a = dateObject(String(start));
   const b = dateObject(String(end));
   if (!a || !b) return true;
-  return a[0] * 12 + a[1] <= b[0] * 12 + b[1];
+  return a[0] * 400 + a[1] * 31 + a[2] <= b[0] * 400 + b[1] * 31 + b[2];
 }
 
 // ---------- entries ----------
@@ -155,18 +227,28 @@ export function entryKind(e: CvEntry): EntryKind | null {
   return null;
 }
 
-function renderEntryTemplates(kind: keyof typeof TEMPLATES, raw: Record<string, any>) {
+type TemplatedKind = 'one_line_entry' | 'experience_entry' | 'education_entry' | 'normal_entry';
+
+interface RenderCtx {
+  theme: Theme;
+  today: Date;
+  showTimeSpan: boolean;
+}
+
+function renderEntryTemplates(kind: TemplatedKind, raw: Record<string, any>, ctx: RenderCtx) {
+  const t = ctx.theme;
   const e = { ...raw };
-  if (kind !== 'one_line') {
+  if (kind !== 'one_line_entry') {
     const { date, start, end } = normaliseDates(e);
     e.date = date;
     e.start_date = start;
     e.end_date = end;
   }
 
-  let templates: Record<string, string> = { ...TEMPLATES[kind] };
-  for (const [ph, txt] of Object.entries(PHRASES)) {
-    for (const k of Object.keys(templates)) templates[k] = templates[k].replaceAll(ph, txt);
+  let templates: Record<string, string> = {};
+  for (const [k, v] of Object.entries(t.templates[kind])) if (typeof v === 'string') templates[k] = v;
+  for (const [name, txt] of Object.entries(LOCALE.phrases as Record<string, string>)) {
+    for (const k of Object.keys(templates)) templates[k] = templates[k].replaceAll(name.toUpperCase(), txt);
   }
 
   const fields: Record<string, string> = {};
@@ -179,15 +261,17 @@ function renderEntryTemplates(kind: keyof typeof TEMPLATES, raw: Record<string, 
     fields.HIGHLIGHTS = e.highlights.map((h: string) => '- ' + String(h).replaceAll(' - ', '\n  - ')).join('\n');
   }
   if (fields.DATE || fields.START_DATE || fields.END_DATE) {
-    if (e.date !== undefined && !(e.start_date || e.end_date)) fields.DATE = formatSingleDate(e.date);
-    else if (e.start_date !== undefined && e.end_date !== undefined)
-      fields.DATE = substitute(DATE_RANGE, { START_DATE: formatRangeSide(e.start_date), END_DATE: formatRangeSide(e.end_date) });
-    if (e.start_date !== undefined) fields.START_DATE = formatSingleDate(e.start_date);
-    if (e.end_date !== undefined) fields.END_DATE = formatSingleDate(e.end_date);
+    if (e.date !== undefined && !(e.start_date || e.end_date)) fields.DATE = formatSingleDate(e.date, t);
+    else if (e.start_date !== undefined && e.end_date !== undefined) {
+      const range = substitute(t.templates.date_range, { START_DATE: formatRangeSide(e.start_date, t), END_DATE: formatRangeSide(e.end_date, t) });
+      fields.DATE = ctx.showTimeSpan ? `${range}\n\n${timeSpan(e.start_date, e.end_date, t, ctx.today)}` : range;
+    }
+    if (e.start_date !== undefined) fields.START_DATE = formatSingleDate(e.start_date, t);
+    if (e.end_date !== undefined) fields.END_DATE = formatSingleDate(e.end_date, t);
   }
   if (fields.URL) fields.URL = `[${cleanUrl(fields.URL)}](${fields.URL})`;
   if (fields.SUMMARY) {
-    const standalone = Object.values(templates).some((t) => t.split('\n').some((l) => l.trim() === 'SUMMARY'));
+    const standalone = Object.values(templates).some((tpl) => tpl.split('\n').some((l) => l.trim() === 'SUMMARY'));
     if (standalone) {
       const indented = fields.SUMMARY.split('\n').map((l) => (l.trim() ? '    ' + l : l)).join('\n');
       fields.SUMMARY = `!!! summary\n${indented}`;
@@ -196,33 +280,34 @@ function renderEntryTemplates(kind: keyof typeof TEMPLATES, raw: Record<string, 
 
   templates = removeMissing(templates, fields);
   const result: Record<string, string> = {};
-  for (const [k, t] of Object.entries(templates)) result[k] = markdownToTypst(substitute(t, fields));
+  for (const [k, tpl] of Object.entries(templates)) result[k] = markdownToTypst(substitute(tpl, fields));
   return result;
 }
 
-function columnEntry(fn: 'regular-entry' | 'education-entry', main: string, dateCol: string): string {
+function columnEntry(fn: 'regular-entry' | 'education-entry', cols: Record<string, string>, t: Theme): string {
+  const main = cols.main_column ?? '';
+  const dateCol = cols.date_and_location_column ?? '';
   const mainLines = main ? main.split('\n') : [];
   const dateLines = dateCol ? dateCol.split('\n') : [];
-  const firstRow = Math.max(dateLines.length, 1);
+  const firstRow = t.shortSecondRow ? mainLines.length : Math.max(dateLines.length, 1);
   const block = (ls: string[]) => ls.map((l) => `    ${l}\n\n`).join('');
-  return (
-    `#${fn}(\n` +
-    `  [\n${block(mainLines.slice(0, firstRow))}  ],\n` +
-    `  [\n${block(dateLines)}  ],\n` +
-    `  main-column-second-row: [\n${block(mainLines.slice(firstRow))}  ],\n` +
-    `)`
-  );
+  let out = `#${fn}(\n  [\n${block(mainLines.slice(0, firstRow))}  ],\n  [\n${block(dateLines)}  ],\n`;
+  if (fn === 'education-entry' && typeof t.templates.education_entry.degree_column === 'string') {
+    out += `  degree-column: [\n    ${cols.degree_column ?? ''}\n  ],\n`;
+  }
+  if (!t.shortSecondRow) out += `  main-column-second-row: [\n${block(mainLines.slice(firstRow))}  ],\n`;
+  return out + ')';
 }
 
-export function renderEntry(e: CvEntry): string | null {
+export function renderEntry(e: CvEntry, ctx: RenderCtx): string | null {
   const kind = entryKind(e);
   if (kind === null) return null;
   if (kind === 'text') return markdownToTypst(e as string);
   const obj = e as Record<string, any>;
   if (kind === 'bullet') return `- ${markdownToTypst(String(obj.bullet))}`;
-  if (kind === 'one_line') return renderEntryTemplates('one_line', obj).main_column;
-  const t = renderEntryTemplates(kind, obj);
-  return columnEntry(kind === 'education' ? 'education-entry' : 'regular-entry', t.main_column, t.date_and_location_column);
+  if (kind === 'one_line') return renderEntryTemplates('one_line_entry', obj, ctx).main_column;
+  const cols = renderEntryTemplates(`${kind}_entry`, obj, ctx);
+  return columnEntry(kind === 'education' ? 'education-entry' : 'regular-entry', cols, ctx.theme);
 }
 
 // ---------- header ----------
@@ -271,50 +356,61 @@ export function normaliseUrl(url: string): string {
   }
 }
 
-export function formatPhone(phone: string): { body: string; url: string } {
+export function formatPhone(phone: string, format = 'national'): { body: string; url: string } {
   const p = parsePhoneNumberFromString(phone);
   if (!p) return { body: phone, url: `tel:${phone.replace(/\s+/g, '')}` };
   // phonenumbers' RFC3966 output: tel:+CC-AAA-BBB (groups from the international format)
   const groups = p.formatInternational().replace(/^\+\d+\s?/, '').split(/[\s-]+/);
-  return { body: p.formatNational(), url: `tel:+${p.countryCallingCode}-${groups.join('-')}` };
+  const body = format === 'international' ? p.formatInternational() : format === 'e164' ? p.format('E.164') : p.formatNational();
+  return { body, url: `tel:+${p.countryCallingCode}-${groups.join('-')}` };
 }
 
-function connections(cv: Cv): string[] {
-  const conns: { url: string | null; body: string }[] = [];
+const ICONS: Record<string, string> = {
+  LinkedIn: 'linkedin', GitHub: 'github', GitLab: 'gitlab', IMDB: 'imdb', Instagram: 'instagram', Mastodon: 'mastodon',
+  ORCID: 'orcid', StackOverflow: 'stack-overflow', ResearchGate: 'researchgate', YouTube: 'youtube',
+  'Google Scholar': 'graduation-cap', Telegram: 'telegram', WhatsApp: 'whatsapp', Leetcode: 'code', X: 'x-twitter',
+  Bluesky: 'bluesky', Reddit: 'reddit', location: 'location-dot', email: 'envelope', phone: 'phone', website: 'link',
+};
+
+function connections(cv: Cv, t: Theme): string[] {
+  const c = t.connections;
+  const conns: { icon: string; url: string | null; body: string }[] = [];
   for (const key of Object.keys(cv)) {
     switch (key) {
       case 'email':
-        for (const e of asList(cv.email)) conns.push({ url: `mailto:${e}`, body: String(e) });
+        for (const e of asList(cv.email)) conns.push({ icon: ICONS.email, url: `mailto:${e}`, body: String(e) });
         break;
       case 'phone':
         for (const p of asList(cv.phone)) {
-          const f = formatPhone(String(p));
-          conns.push({ url: f.url, body: f.body });
+          const f = formatPhone(String(p), c.phoneFormat);
+          conns.push({ icon: ICONS.phone, url: f.url, body: f.body });
         }
         break;
       case 'website':
         for (const w of asList(cv.website)) {
           const url = normaliseUrl(String(w));
-          conns.push({ url, body: cleanUrl(url) });
+          conns.push({ icon: ICONS.website, url, body: cleanUrl(url) });
         }
         break;
       case 'location':
-        if (cv.location) conns.push({ url: null, body: String(cv.location) });
+        if (cv.location) conns.push({ icon: ICONS.location, url: null, body: String(cv.location) });
         break;
       case 'social_networks':
         for (const s of cv.social_networks ?? []) {
           const url = (SOCIAL_URLS[s.network] ?? '') + s.username;
-          conns.push({ url, body: cleanUrl(url) });
+          const body = c.displayUrls ? cleanUrl(url) : s.network === 'Google Scholar' ? 'Google Scholar' : s.username;
+          conns.push({ icon: ICONS[s.network] ?? 'link', url, body });
         }
         break;
       case 'custom_connections':
-        for (const c of cv.custom_connections ?? []) conns.push({ url: c.url ? String(c.url) : null, body: c.placeholder });
+        for (const cc of cv.custom_connections ?? []) conns.push({ icon: cc.fontawesome_icon ?? 'link', url: cc.url ? String(cc.url) : null, body: cc.placeholder });
         break;
     }
   }
-  return conns.map((c) => {
-    const body = markdownToTypst(c.body);
-    return c.url ? `#link("${c.url}", icon: false, if-underline: false, if-color: false)[${body}]` : body;
+  return conns.map((x) => {
+    const body = markdownToTypst(x.body);
+    const inner = c.showIcons ? `#connection-with-icon("${x.icon}")[${body}]` : body;
+    return x.url && c.hyperlink ? `#link("${x.url}", icon: false, if-underline: false, if-color: false)[${inner}]` : inner;
   });
 }
 
@@ -322,90 +418,26 @@ function connections(cv: Cv): string[] {
 
 const typstString = (s: string) => '"' + s.replaceAll('\\', '\\\\').replaceAll('"', '\\"') + '"';
 
-function preamble(cv: Cv, today: Date): string {
+function preamble(cv: Cv, t: Theme, today: Date): string {
   const plainName = cv.name ?? '';
   const name = markdownToTypst(plainName);
-  const stamp = `${MONTHS[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
+  const todayObj: [number, number, number] = [today.getFullYear(), today.getMonth() + 1, today.getDate()];
+  const common = { CURRENT_DATE: dateString(todayObj, t), NAME: name, ...datePlaceholders(todayObj) };
+  const topNote = markdownToTypst(substitute(t.templates.top_note, { ...common, LAST_UPDATED: t.lastUpdated }));
+  const footer = markdownToTypst(
+    substitute(t.templates.footer, { ...common, PAGE_NUMBER: '#str(here().page())', TOTAL_PAGES: '#str(counter(page).final().first())' }),
+  );
+  const title = substitute(t.pdfTitle, { CURRENT_DATE: dateString(todayObj, t), NAME: plainName, ...datePlaceholders(todayObj) });
   return `// Import the rendercv function and all the refactored components
 #import "@preview/rendercv:${RENDERCV_TYPST_VERSION}": *
 
 // Apply the rendercv template with custom configuration
 #show: rendercv.with(
   name: ${typstString(plainName)},
-  title: ${typstString(`${plainName} - CV`)},
-  footer: context { [#emph[${name} -- #str(here().page())\\/#str(counter(page).final().first())]] },
-  top-note: [ #emph[Last updated on ${stamp}] ],
-  locale-catalog-language: "en",
-  text-direction: ltr,
-  page-size: "us-letter",
-  page-top-margin: 0.7in,
-  page-bottom-margin: 0.7in,
-  page-left-margin: 0.7in,
-  page-right-margin: 0.7in,
-  page-show-footer: false,
-  page-show-top-note: true,
-  colors-body: rgb(0, 0, 0),
-  colors-name: rgb(0, 0, 0),
-  colors-headline: rgb(0, 0, 0),
-  colors-connections: rgb(0, 0, 0),
-  colors-section-titles: rgb(0, 0, 0),
-  colors-links: rgb(0, 0, 0),
-  colors-footer: rgb(128, 128, 128),
-  colors-top-note: rgb(128, 128, 128),
-  typography-line-spacing: 0.4em,
-  typography-alignment: "justified",
-  typography-date-and-location-column-alignment: right,
-  typography-font-family-body: "XCharter",
-  typography-font-family-name: "XCharter",
-  typography-font-family-headline: "XCharter",
-  typography-font-family-connections: "XCharter",
-  typography-font-family-section-titles: "XCharter",
-  typography-font-size-body: 10pt,
-  typography-font-size-name: 25pt,
-  typography-font-size-headline: 10pt,
-  typography-font-size-connections: 10pt,
-  typography-font-size-section-titles: 1.2em,
-  typography-small-caps-name: false,
-  typography-small-caps-headline: false,
-  typography-small-caps-connections: false,
-  typography-small-caps-section-titles: false,
-  typography-bold-name: false,
-  typography-bold-headline: false,
-  typography-bold-connections: false,
-  typography-bold-section-titles: true,
-  links-underline: true,
-  links-show-external-link-icon: false,
-  header-alignment: center,
-  header-photo-width: 3.5cm,
-  header-space-below-name: 0.7cm,
-  header-space-below-headline: 0.7cm,
-  header-space-below-connections: 0.7cm,
-  header-connections-hyperlink: true,
-  header-connections-show-icons: false,
-  header-connections-display-urls-instead-of-usernames: true,
-  header-connections-separator: "|",
-  header-connections-space-between-connections: 0.5cm,
-  section-titles-type: "with_full_line",
-  section-titles-line-thickness: 0.5pt,
-  section-titles-space-above: 0.5cm,
-  section-titles-space-below: 0.3cm,
-  sections-allow-page-break: true,
-  sections-space-between-text-based-entries: 0.15cm,
-  sections-space-between-regular-entries: 0.42cm,
-  entries-date-and-location-width: 4.15cm,
-  entries-side-space: 0cm,
-  entries-space-between-columns: 0.1cm,
-  entries-allow-page-break: false,
-  entries-short-second-row: false,
-  entries-degree-width: 1cm,
-  entries-summary-space-left: 0cm,
-  entries-summary-space-above: 0.08cm,
-  entries-highlights-bullet:  text(13pt, [•], baseline: -0.6pt) ,
-  entries-highlights-nested-bullet:  text(13pt, [•], baseline: -0.6pt) ,
-  entries-highlights-space-left: 0cm,
-  entries-highlights-space-above: 0.08cm,
-  entries-highlights-space-between-items: 0.08cm,
-  entries-highlights-space-between-bullet-and-text: 0.3em,
+  title: ${typstString(title)},
+  footer: context { [${footer}] },
+  top-note: [ ${topNote} ],
+${t.settings}
   date: datetime(
     year: ${today.getFullYear()},
     month: ${today.getMonth() + 1},
@@ -416,16 +448,19 @@ function preamble(cv: Cv, today: Date): string {
 `;
 }
 
-export function renderTypst(cv: Cv, today = new Date()): string {
-  let out = preamble(cv, today) + '\n';
+export function renderTypst(cv: Cv, themeId: string = DEFAULT_THEME, today = new Date()): string {
+  const theme = getTheme(themeId);
+  let out = preamble(cv, theme, today) + '\n';
   if (cv.name) out += `= ${markdownToTypst(cv.name)}\n\n`;
   if (cv.headline) out += `  #headline([${markdownToTypst(cv.headline)}])\n\n`;
-  out += `#connections(\n${connections(cv).map((c) => `  [${c}],\n`).join('')})\n\n\n`;
+  out += `#connections(\n${connections(cv, theme).map((c) => `  [${c}],\n`).join('')})\n\n\n`;
 
   for (const [key, entries] of Object.entries(cv.sections ?? {})) {
-    const rendered = (entries ?? []).map(renderEntry).filter((x): x is string => x !== null);
+    const title = sectionTitle(key);
+    const ctx: RenderCtx = { theme, today, showTimeSpan: theme.showTimeSpansIn.includes(title.toLowerCase().replaceAll(' ', '_')) };
+    const rendered = (entries ?? []).map((e) => renderEntry(e, ctx)).filter((x): x is string => x !== null);
     if (!rendered.length) continue;
-    out += `== ${markdownToTypst(sectionTitle(key))}\n\n${rendered.join('\n\n')}\n\n`;
+    out += `== ${markdownToTypst(title)}\n\n${rendered.join('\n\n')}\n\n`;
   }
   return out;
 }
